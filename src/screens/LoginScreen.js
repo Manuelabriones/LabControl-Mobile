@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import {
   View,
@@ -12,6 +11,14 @@ import {
   ScrollView,
   Alert,
 } from 'react-native';
+
+import {
+  Mail,
+  LockKeyhole,
+  Eye,
+  EyeOff,
+  UserRound,
+} from 'lucide-react-native';
 
 import { useAuth } from '../context/AuthContext';
 import AuthHero from '../components/AuthHero';
@@ -67,7 +74,8 @@ const LoginScreen = ({ navigation }) => {
           </Text>
 
           <View style={styles.inputContainer}>
-            <Text style={styles.inputIcon}>✉</Text>
+            <Mail size={18} color="#64748B" />
+
             <TextInput
               style={styles.input}
               placeholder="Email"
@@ -81,7 +89,8 @@ const LoginScreen = ({ navigation }) => {
           </View>
 
           <View style={styles.inputContainer}>
-            <Text style={styles.inputIcon}>▣</Text>
+            <LockKeyhole size={18} color="#64748B" />
+
             <TextInput
               style={styles.input}
               placeholder="Password"
@@ -91,10 +100,15 @@ const LoginScreen = ({ navigation }) => {
               onChangeText={setPassword}
             />
 
-            <Pressable onPress={() => setShowPassword(!showPassword)}>
-              <Text style={styles.eyeIcon}>
-                {showPassword ? 'Ocultar' : '◉'}
-              </Text>
+            <Pressable
+              onPress={() => setShowPassword(!showPassword)}
+              hitSlop={10}
+            >
+              {showPassword ? (
+                <EyeOff size={19} color="#64748B" />
+              ) : (
+                <Eye size={19} color="#64748B" />
+              )}
             </Pressable>
           </View>
 
@@ -106,18 +120,16 @@ const LoginScreen = ({ navigation }) => {
               <View style={styles.checkbox}>
                 {rememberMe && <Text style={styles.check}>✓</Text>}
               </View>
+
               <Text style={styles.rememberText}>Remember me</Text>
             </Pressable>
 
             <Pressable
-              onPress={() =>
-                Alert.alert(
-                  'Forgot password?',
-                  'La recuperación de contraseña estará disponible próximamente.'
-                )
-              }
+              onPress={() => navigation.navigate('ForgotPassword')}
             >
-              <Text style={styles.forgotText}>Forgot your password?</Text>
+              <Text style={styles.forgotText}>
+                Forgot your password?
+              </Text>
             </Pressable>
           </View>
 
@@ -129,7 +141,7 @@ const LoginScreen = ({ navigation }) => {
             {loading ? (
               <ActivityIndicator color="#FFFFFF" />
             ) : (
-              <Text style={styles.buttonText}>⇥  Log In</Text>
+              <Text style={styles.buttonText}>Log In</Text>
             )}
           </Pressable>
 
@@ -151,7 +163,6 @@ const LoginScreen = ({ navigation }) => {
     </KeyboardAvoidingView>
   );
 };
-
 
 const styles = StyleSheet.create({
   safeArea: {
@@ -195,21 +206,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     marginBottom: 10,
     backgroundColor: '#F8FAFC',
-  },
-  inputIcon: {
-    color: '#64748B',
-    fontSize: 15,
-    marginRight: 10,
+    gap: 10,
   },
   input: {
     flex: 1,
     color: '#142D4E',
     fontSize: 12,
-  },
-  eyeIcon: {
-    color: '#64748B',
-    fontSize: 15,
-    padding: 5,
   },
   options: {
     flexDirection: 'row',
@@ -289,6 +291,5 @@ const styles = StyleSheet.create({
     marginTop: 15,
   },
 });
-
 
 export default LoginScreen;

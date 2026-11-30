@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import {
   View,
@@ -13,11 +12,21 @@ import {
   Alert,
 } from 'react-native';
 
+import {
+  UserRound,
+  IdCard,
+  Mail,
+  LockKeyhole,
+  Eye,
+  EyeOff,
+} from 'lucide-react-native';
+
 import { register } from '../services/authService';
 import AuthHero from '../components/AuthHero';
 
 const RegisterScreen = ({ navigation }) => {
   const [nombre, setNombre] = useState('');
+  const [matricula, setMatricula] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -26,7 +35,13 @@ const RegisterScreen = ({ navigation }) => {
 
   // Registrar usuario
   const handleRegister = async () => {
-    if (!nombre.trim() || !email.trim() || !password || !confirmPassword) {
+    if (
+      !nombre.trim() ||
+      !matricula.trim() ||
+      !email.trim() ||
+      !password ||
+      !confirmPassword
+    ) {
       Alert.alert('Campos obligatorios', 'Completa todos los campos.');
       return;
     }
@@ -51,6 +66,7 @@ const RegisterScreen = ({ navigation }) => {
 
       await register({
         nombre: nombre.trim(),
+        matricula: matricula.trim(),
         email: email.trim(),
         password,
       });
@@ -88,18 +104,36 @@ const RegisterScreen = ({ navigation }) => {
           </Text>
 
           <View style={styles.inputContainer}>
-            <Text style={styles.inputIcon}>♙</Text>
+            <UserRound size={18} color="#64748B" />
+
             <TextInput
               style={styles.input}
               placeholder="Full Name"
               placeholderTextColor="#94A3B8"
+              autoCapitalize="words"
               value={nombre}
               onChangeText={setNombre}
             />
           </View>
 
+          {/* Campo de matrícula */}
           <View style={styles.inputContainer}>
-            <Text style={styles.inputIcon}>✉</Text>
+            <IdCard size={18} color="#64748B" />
+
+            <TextInput
+              style={styles.input}
+              placeholder="Matrícula"
+              placeholderTextColor="#94A3B8"
+              autoCapitalize="characters"
+              autoCorrect={false}
+              value={matricula}
+              onChangeText={setMatricula}
+            />
+          </View>
+
+          <View style={styles.inputContainer}>
+            <Mail size={18} color="#64748B" />
+
             <TextInput
               style={styles.input}
               placeholder="Email"
@@ -113,7 +147,8 @@ const RegisterScreen = ({ navigation }) => {
           </View>
 
           <View style={styles.inputContainer}>
-            <Text style={styles.inputIcon}>▣</Text>
+            <LockKeyhole size={18} color="#64748B" />
+
             <TextInput
               style={styles.input}
               placeholder="Password"
@@ -122,15 +157,22 @@ const RegisterScreen = ({ navigation }) => {
               value={password}
               onChangeText={setPassword}
             />
-            <Pressable onPress={() => setShowPassword(!showPassword)}>
-              <Text style={styles.eyeIcon}>
-                {showPassword ? 'Ocultar' : '◉'}
-              </Text>
+
+            <Pressable
+              onPress={() => setShowPassword(!showPassword)}
+              hitSlop={10}
+            >
+              {showPassword ? (
+                <EyeOff size={19} color="#64748B" />
+              ) : (
+                <Eye size={19} color="#64748B" />
+              )}
             </Pressable>
           </View>
 
           <View style={styles.inputContainer}>
-            <Text style={styles.inputIcon}>▣</Text>
+            <LockKeyhole size={18} color="#64748B" />
+
             <TextInput
               style={styles.input}
               placeholder="Confirm Password"
@@ -149,7 +191,7 @@ const RegisterScreen = ({ navigation }) => {
             {loading ? (
               <ActivityIndicator color="#FFFFFF" />
             ) : (
-              <Text style={styles.buttonText}>♙  Register</Text>
+              <Text style={styles.buttonText}>Register</Text>
             )}
           </Pressable>
 
@@ -210,21 +252,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     marginBottom: 9,
     backgroundColor: '#F8FAFC',
-  },
-  inputIcon: {
-    color: '#64748B',
-    fontSize: 15,
-    marginRight: 10,
+    gap: 10,
   },
   input: {
     flex: 1,
     color: '#142D4E',
     fontSize: 12,
-  },
-  eyeIcon: {
-    color: '#64748B',
-    fontSize: 15,
-    padding: 5,
   },
   button: {
     height: 46,
